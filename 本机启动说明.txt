@@ -1,0 +1,28 @@
+辞达 · 本机体验
+
+电脑需要 Node.js 22 或更新版本，以及正在运行的 Ollama。第一次准备模型需要下载模型文件。已安装下列模型的电脑可以直接启动。
+
+1. 打开 Ollama。在终端中准备这两个模型。
+
+   ollama pull qwen3.5:9b
+   ollama pull ministral-3:3b
+
+2. 解压体验包，在包含 server.mjs 的目录打开终端，运行
+
+   node server.mjs --local
+
+3. 回到评审网页，点击「使用本机 API」里的「在本机继续」，草稿就会带过来。也可以直接打开
+
+   http://127.0.0.1:64125/system.html#local=1
+
+服务运行期间请保留终端窗口。按 Ctrl+C 可停止。这个模式只向本机 Ollama 提交输入，启动时无需云端密钥。
+
+自定义端口（可选）
+
+如果 Ollama 使用别的端口，把环境变量 CIDA_OLLAMA_ORIGIN 设置为这个 Ollama 的本机地址，然后启动工作台。例如在 macOS / Linux 上运行
+
+   CIDA_OLLAMA_ORIGIN=http://127.0.0.1:11435 node server.mjs --local
+
+如果工作台的 64125 端口被占用，可设置 PORT=64126 再启动，并把评审网页里的「工作台端口」改为 64126。Windows PowerShell 可先执行 $env:PORT="64126" 或 $env:CIDA_OLLAMA_ORIGIN="http://127.0.0.1:11435"，再运行启动命令。
+
+辞达会先推测意思，再补全表达、比较候选。默认的两款模型和上述版本配套。只有已准备好模型的评委才需要本机模式，云端可用时直接打开评审网页即可。

@@ -1,0 +1,187 @@
+/* chrome-refinements.css — 本次细节：底部下划线、第二屏按钮换行、DNA 波标 */
+
+/* 1) 「继续了解更多」：始终可见的 1px 实线，贴文字下沿 4–5px，与字组等宽居中 */
+.exp-copy .more {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 14px auto 0;
+  padding: 10px 2px 0;
+  border: 0;
+  border-bottom: 0;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: .02em;
+  color: #2d2d2d;
+  text-decoration: none;
+}
+.exp-copy .more .more-text { display: block; }
+.exp-copy .more .more-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 5px;
+  background: #111;
+}
+.exp-copy .more:hover,
+.exp-copy .more:focus-visible { color: #000; border-bottom: 0; }
+.exp-copy .more:hover .more-line,
+.exp-copy .more:focus-visible .more-line { background: #000; }
+.exp-copy .more:focus-visible { outline-offset: 2px; }
+
+/* 2) 第二屏两按钮：宽度足够时横排居中，不足时换行，绝不溢出右侧 */
+@media (min-width: 761px) {
+  .exp-copy { max-width: calc(100vw - 48px); }
+  .exp-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .exp-actions .btn {
+    flex: 0 1 auto;
+    height: 52px;
+    min-height: 52px;
+    max-width: 100%;
+    padding: 0 18px;
+  }
+}
+@media (min-width: 761px) and (min-height: 561px) {
+  .exp-actions { flex-wrap: nowrap; }
+  .exp-actions .btn { flex: 1 1 0; min-width: 0; padding: 0 14px; }
+}
+
+/* 短横屏：按钮可换行，下划线仍保留 */
+@media (max-height: 560px) and (orientation: landscape) {
+  .exp-copy .more { margin-top: 6px; font-size: 13px; }
+  .exp-copy .more .more-line { margin-top: 4px; }
+}
+
+/* 4) 顶栏：波标 38×24，品牌 20/11px，Menu 16px 衬线 */
+.topbar .brand {
+  gap: 9px;
+  height: 44px;
+  --mark-w: 38px;
+}
+.topbar .brand .mark {
+  width: 38px;
+  height: 24px;
+  flex: none;
+  background: url("assets/echo-wave-dark.svg") center / contain no-repeat;
+}
+body.on-dark .topbar .brand .mark {
+  background-image: url("assets/echo-wave-light.svg");
+}
+.home-mark {
+  background: url("assets/echo-wave-dark.svg") center / contain no-repeat;
+}
+.topbar .brand .brand-cn {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+}
+.topbar .brand .brand-en {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.topbar .menu-toggle { height: 44px; }
+.topbar .menu-toggle .menu-label {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1;
+}
+.topbar .menu-toggle .menu-lines {
+  width: 52px;
+  gap: 9px;
+  padding: 0;
+}
+.topbar .menu-toggle .menu-lines i { height: 1px; }
+
+/* 窄桌面：左「两横线 + Menu」，品牌居中，内容中心 y≈42 */
+@media (min-width: 901px) and (max-width: 1199px) and (min-height: 600px) {
+  .topbar {
+    height: 84px;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 8vw;
+    padding-right: 28px;
+  }
+  .topbar .brand {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .topbar .menu-toggle {
+    flex-direction: row-reverse;
+    margin-left: 0;
+  }
+  .topbar .menu-toggle .menu-lines {
+    width: 52px;
+    height: 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+
+/* 手机竖屏：品牌靠左，Menu 靠右，图标与文字中心 y≈46 */
+@media (max-width: 760px) and (orientation: portrait) {
+  .topbar {
+    height: 92px;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: max(26px, env(safe-area-inset-left));
+    padding-right: max(26px, env(safe-area-inset-right));
+  }
+  .topbar .brand {
+    position: static;
+    transform: none;
+    --mark-w: 38px;
+    gap: 8px;
+  }
+  .topbar .brand .brand-cn { font-size: 20px; }
+  .topbar .brand .brand-en { font-size: 11px; letter-spacing: 2px; }
+  .topbar .menu-toggle { gap: 12px; }
+  .topbar .menu-toggle .menu-lines { width: 36px; gap: 7px; }
+  .topbar .menu-toggle .menu-label { font-size: 16px; }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  .topbar {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+/* 5) 第三屏乱码强调：灰色部分等宽，荧光黄不撑行高 */
+#fragments .frag-copy p .f-gray {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  font-weight: 400;
+}
+#fragments .frag-copy p mark {
+  background: #e6f24a;
+  color: #111;
+  padding: 0 .08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 6) 第三屏标题：只在标题盒内垂直居中，外层定位与进场不动 */
+#fragments .frag-word > span.fs-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  box-sizing: border-box;
+  line-height: 1;
+}

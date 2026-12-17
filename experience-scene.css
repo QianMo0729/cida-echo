@@ -1,0 +1,205 @@
+/* experience-scene.css — screen 02 layered collage (pairs with experience-scene.js) */
+
+#experience .art {
+  z-index: 1;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+/* old single-screenshot pair and the old question/rule overlays are retired */
+#experience .art .art-img { display: none; }
+#experience .exp-q,
+#experience .exp-rule { display: none; }
+
+/* coordinate layer: every node is absolutely placed from measured rects */
+#experience .x2-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#experience .x2-node {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+}
+
+#experience .x2-node.x2-ring {
+  border: 1px solid #111;
+  border-radius: 50%;
+  background: none;
+}
+
+#experience img.x2-img {
+  object-fit: fill;
+  object-position: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#experience .x2-crossH,
+#experience .x2-crossV,
+#experience .x2-hrule,
+#experience .x2-vrule { background: #1b1b1b; }
+
+#experience .x2-strip { background: #e7ec00; z-index: 2; }
+
+/* the "/" between the brackets: a narrow four-point parallelogram drawn
+   inside a fixed box (54×83 desktop, 36×55 phone), bottom-left → top-right.
+   No transform, no wide block: the clip-path alone is the stroke. */
+#experience .x2-slash {
+  z-index: 2;
+  background: none;
+  border: 0;
+  transform: none;
+  --x2-slash-w: 9px;
+}
+#experience .x2-slash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #111;
+  clip-path: polygon(
+    0 var(--x2-slash-w),
+    var(--x2-slash-w) 0,
+    100% calc(100% - var(--x2-slash-w)),
+    calc(100% - var(--x2-slash-w)) 100%
+  );
+}
+@media (max-width: 760px) {
+  #experience .x2-slash { --x2-slash-w: 6px; }
+}
+
+#experience .x2-head { z-index: 6; }
+#experience .x2-ring { z-index: 5; }
+#experience .x2-crossH,
+#experience .x2-crossV { z-index: 6; }
+
+/* ---------------- copy: same anchor nodes, laid out by the script ---------------- */
+
+#experience .exp-copy {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 487px;
+  max-width: none;
+  transform: none;
+  text-align: center;
+}
+
+#experience .exp-copy h2 {
+  margin: 0;
+  white-space: nowrap;
+  color: #0a0a0a;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+#experience .exp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+}
+
+#experience .exp-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 16px;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+#experience .exp-copy .more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 12px auto 0;
+  padding: 6px 2px 0;
+  border: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: #2d2d2d;
+  text-decoration: none;
+}
+
+#experience .exp-copy .more-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 5px;
+  background: #111;
+}
+
+/* ---------------- phone: the copy block is the flow container ----------------
+   the action stack sits inside .exp-copy (position: static), each button is
+   ~236px wide over the 390 board, never touching the screen bottom */
+@media (max-width: 760px) {
+  #experience .exp-copy { width: 350px; max-width: calc(100vw - 40px); }
+  #experience .exp-actions {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #experience .exp-actions .btn { width: 236px; max-width: 100%; flex: 0 0 auto; }
+}
+
+/* small phones: keep the underline link inside the board width and above
+   the page-corner ring */
+@media (max-width: 420px) {
+  #experience .chapter-ring { pointer-events: none; opacity: 0; }
+}
+
+/* ---------------- entrance: staggered fade only, scrolling untouched ---------------- */
+
+#experience .x2-node,
+#experience .exp-copy h2,
+#experience .exp-actions,
+#experience .exp-copy .more {
+  --x2-d: 0ms;
+  opacity: 1;
+  transition: opacity calc(700ms * var(--dur)) ease var(--x2-d);
+}
+
+#experience .x2-node { --x2-d: 110ms; }
+#experience .x2-slash { --x2-d: 190ms; }
+#experience .x2-head,
+#experience .x2-ring,
+#experience .x2-crossH,
+#experience .x2-crossV { --x2-d: 240ms; }
+#experience .exp-copy h2 { --x2-d: 150ms; }
+#experience .exp-actions { --x2-d: 210ms; }
+#experience .exp-copy .more { --x2-d: 270ms; }
+
+#experience:not(.is-active) .x2-node,
+#experience:not(.is-active) .exp-copy h2,
+#experience:not(.is-active) .exp-actions,
+#experience:not(.is-active) .exp-copy .more { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #experience .x2-node,
+  #experience .exp-copy h2,
+  #experience .exp-actions,
+  #experience .exp-copy .more {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}

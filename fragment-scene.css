@@ -1,0 +1,264 @@
+/* #fragments: full-scene collage layer, arc turn and reduced-motion still frame. */
+
+#fragments {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Soundwave canvas stays mounted as the full-bleed backdrop behind the collage. */
+#fragments .fs-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background: #fff;
+}
+
+#fragments .art,
+#fragments .frag-scene {
+  position: fixed;
+  inset: 0;
+}
+
+#fragments .frag-scene {
+  z-index: 1;
+  pointer-events: none;
+}
+
+#fragments .frag-scene * {
+  box-sizing: border-box;
+}
+
+#fragments .fs-layer {
+  position: absolute;
+  inset: 0;
+}
+
+#fragments .fs-img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: fill;
+  user-select: none;
+}
+
+#fragments .fs-fill {
+  position: absolute;
+}
+
+#fragments .fs-fill .fs-img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#fragments .fs-turn {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+/* Arcs are the supplied transparent PNG rings, rotated to their steady angle. */
+#fragments .fs-arc {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+#fragments .fs-arc-inner {
+  background-image: url("assets/fragments/inner-arc.png");
+  transform: rotate(175deg);
+}
+
+#fragments .fs-arc-outer {
+  background-image: url("assets/fragments/outer-arc.png");
+  transform: rotate(15deg);
+}
+
+/* Pale paper fan sits over the white-painted wave so the waves read through it.
+   --turn is the steady angle (desktop -140deg, tablet/landscape 0deg). */
+#fragments .fs-sector {
+  mix-blend-mode: multiply;
+  transform-origin: 50% 50%;
+  transform: rotate(var(--turn, 0deg)) scale(1);
+}
+
+#fragments .fs-eye {
+  position: absolute;
+  overflow: hidden;
+  background: #e7ec00;
+  mix-blend-mode: multiply;
+  transform-origin: 0 50%;
+}
+
+#fragments .fs-glyph {
+  position: absolute;
+  z-index: 3;
+  font-family: "Times New Roman", "Songti SC", serif;
+  font-size: 20px;
+  line-height: 1;
+  color: #111;
+  pointer-events: none;
+}
+
+#fragments .frag-word {
+  z-index: 4;
+  color: #111;
+  font-family: "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#fragments .frag-word .fs-title {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+#fragments .frag-copy,
+#fragments .frag-copy p {
+  z-index: 5;
+}
+
+/* Copy stays dark over the art; highlight marks keep their own colours. */
+#fragments .frag-copy p {
+  color: #111;
+}
+
+#fragments .frag-copy p mark {
+  color: #111;
+}
+
+/* Entrance: the master page state is owned by the main navigation.
+   [data-fs="on"] is set by the script on the first .is-active flip (or at cold open).
+   Timing (cumulative): 0.6s bust/mountain/planet, 0.8s arcs, 1s persp/eye band,
+   1.2s fan reveal, 1.5s moon (complete ~2.5s). Foreground is still afterwards. */
+#fragments .fs-sector {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+#fragments[data-fs="on"] .fs-sector {
+  opacity: 1;
+}
+
+#fragments .fs-bust,
+#fragments .fs-mountain,
+#fragments .fs-planet {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity .8s ease .6s, transform .8s cubic-bezier(.22, .61, .36, 1) .6s;
+}
+
+#fragments[data-fs="on"] .fs-bust,
+#fragments[data-fs="on"] .fs-mountain,
+#fragments[data-fs="on"] .fs-planet {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#fragments .fs-arc-inner {
+  transform: rotate(135deg);
+  transition: transform 1.4s cubic-bezier(.22, .61, .36, 1) .8s;
+}
+
+#fragments .fs-arc-outer {
+  transform: rotate(-25deg);
+  transition: transform 1.4s cubic-bezier(.22, .61, .36, 1) .8s;
+}
+
+#fragments[data-fs="on"] .fs-arc-inner {
+  transform: rotate(175deg);
+}
+
+#fragments[data-fs="on"] .fs-arc-outer {
+  transform: rotate(15deg);
+}
+
+#fragments .fs-fill,
+#fragments .fs-grain {
+  opacity: 0;
+  transition: opacity .8s ease 1s;
+}
+
+#fragments[data-fs="on"] .fs-fill,
+#fragments[data-fs="on"] .fs-grain {
+  opacity: 1;
+}
+
+#fragments .fs-eye {
+  transform: scaleX(0);
+  transition: transform .8s cubic-bezier(.22, .61, .36, 1) 1s;
+}
+
+#fragments[data-fs="on"] .fs-eye {
+  transform: scaleX(1);
+}
+
+#fragments .fs-moon {
+  opacity: 0;
+  transform: translate(-16px, 16px);
+  transition: opacity .7s ease 1.5s, transform 1s cubic-bezier(.22, .61, .36, 1) 1.5s;
+}
+
+#fragments[data-fs="on"] .fs-moon {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Cold open (#fragments directly active, no entrance frame ran): show the settled state. */
+#fragments.is-active:not([data-fs]) .fs-img {
+  opacity: 1;
+}
+
+#fragments.is-active:not([data-fs]) .fs-eye {
+  transform: scaleX(1);
+}
+
+/* Reduced motion: skip straight to the settled end state of every transition. */
+@media (prefers-reduced-motion: reduce) {
+  #fragments .frag-scene * {
+    transition: none !important;
+  }
+
+  #fragments .fs-img,
+  #fragments .fs-fill,
+  #fragments .fs-grain {
+    opacity: 1;
+  }
+
+  #fragments .fs-eye {
+    transform: scaleX(1);
+  }
+
+  #fragments .fs-arc-inner {
+    transform: rotate(175deg);
+  }
+
+  #fragments .fs-arc-outer {
+    transform: rotate(15deg);
+  }
+}
+
+#fragments[data-mode="phone"] .frag-word,
+#fragments[data-mode="phone"] .frag-copy,
+#fragments[data-mode="tablet"] .frag-word,
+#fragments[data-mode="tablet"] .frag-copy,
+#fragments[data-mode="landscape"] .frag-word,
+#fragments[data-mode="landscape"] .frag-copy {
+  max-width: none;
+}
+
+#fragments .frag-copy p {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+#fragments .frag-word .fs-title {
+  white-space: nowrap;
+  writing-mode: horizontal-tb;
+}
